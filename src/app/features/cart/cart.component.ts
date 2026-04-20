@@ -35,7 +35,7 @@ import { CartService } from '../../core/services/cart.service';
                 <div class="flex-grow">
                   <h3 class="text-lg font-bold text-gray-900">{{ item.food.name }}</h3>
                   <p class="text-gray-500 text-sm hidden sm:block">{{ item.food.category }}</p>
-                  <div class="text-red-500 font-bold mt-1">${{ item.food.price.toFixed(2) }}</div>
+                  <div class="text-red-500 font-bold mt-1">\${{ item.food.price.toFixed(2) }}</div>
                 </div>
 
                 <!-- Quantity Controls -->
@@ -52,7 +52,7 @@ import { CartService } from '../../core/services/cart.service';
           <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
             <div class="flex justify-between items-center mb-6">
               <span class="text-gray-500 font-medium">Subtotal</span>
-              <span class="text-xl font-bold text-gray-900">${{ cartService.cartTotal().toFixed(2) }}</span>
+              <span class="text-xl font-bold text-gray-900">\${{ cartService.cartTotal().toFixed(2) }}</span>
             </div>
             <a routerLink="/checkout" class="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-red-500 transition-colors block text-center shadow-lg hover:shadow-red-500/20">
               Proceed to Checkout
