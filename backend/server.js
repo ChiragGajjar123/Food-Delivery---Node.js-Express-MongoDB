@@ -5,6 +5,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const foodRoutes = require('./routes/foods');
 const orderRoutes = require('./routes/orders');
+const cartRoutes = require('./routes/cart');
 const Food = require('./models/Food');
 
 const app = express();
@@ -40,6 +41,7 @@ async function seedFoods() {
 app.use('/api/auth', authRoutes);
 app.use('/api/foods', foodRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/cart', cartRoutes);
 
 const PORT = 5000;
 app.listen(PORT, () => {

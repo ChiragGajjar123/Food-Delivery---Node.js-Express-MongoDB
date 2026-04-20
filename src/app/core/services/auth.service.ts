@@ -1,19 +1,27 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { User } from '../models/models';
+import { CartService } from './cart.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private userSignal = signal<User | null>(null);
+  private cartService = inject(CartService);
 
   constructor() {
     // Load from local storage on init
     const saved = localStorage.getItem('auth_user');
     if (saved) {
       try {
-        this.userSignal.set(JSON.parse(saved));
+        const user = JSON.parse(saved);
+        this.userSignal.set(user);
+        // Load user's cart from server
+        this.cartService.bindUser(user.id || user._id || user.email);
       } catch(e) {}
+    } else {
+      // No user logged in, ensure cart is initialized from localStorage
+      this.cartService.bindUser(null);
     }
   }
 
@@ -38,6 +46,7 @@ export class AuthService {
     const user = await res.json();
     this.userSignal.set(user);
     localStorage.setItem('auth_user', JSON.stringify(user));
+    await this.cartService.bindUser(user.id || user._id || user.email);
   }
 
   async register(name: string, email: string, password: string):Promise<void> {
@@ -53,10 +62,12 @@ export class AuthService {
     const user = await res.json();
     this.userSignal.set(user);
     localStorage.setItem('auth_user', JSON.stringify(user));
+    await this.cartService.bindUser(user.id || user._id || user.email);
   }
 
   logout() {
     this.userSignal.set(null);
     localStorage.removeItem('auth_user');
+    this.cartService.bindUser(null);
   }
 }

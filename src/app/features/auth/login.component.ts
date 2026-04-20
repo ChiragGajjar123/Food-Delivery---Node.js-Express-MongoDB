@@ -63,7 +63,7 @@ import { AuthService } from '../../core/services/auth.service';
         <div class="mt-8 text-center pt-6 border-t border-gray-100">
           <p class="text-sm text-gray-600">
             {{ isLogin() ? "Don't have an account?" : "Already have an account?" }}
-            <button type="button" (click)="toggleMode()" class="font-bold text-red-500 hover:text-red-600">
+            <button type="button" (click)="toggleMode()" class="font-bold text-red-500 hover:text-red-600 cursor-pointer">
               {{ isLogin() ? 'Sign up' : 'Sign in' }}
             </button>
           </p>

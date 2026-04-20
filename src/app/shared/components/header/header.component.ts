@@ -37,7 +37,7 @@ import { CartService } from '../../../core/services/cart.service';
           <ng-container *ngIf="authService.isLoggedIn(); else loggedOut">
             <div class="flex items-center gap-4 border-l border-gray-200 pl-4">
               <span class="text-sm font-medium text-gray-700">Hi, {{ authService.currentUser()?.name }}</span>
-              <button (click)="authService.logout()" class="text-sm font-medium text-gray-500 hover:text-red-500 transition-colors">
+              <button (click)="authService.logout()" class="text-sm font-medium text-gray-500 hover:text-red-500 transition-colors cursor-pointer">
                 Logout
               </button>
             </div>
